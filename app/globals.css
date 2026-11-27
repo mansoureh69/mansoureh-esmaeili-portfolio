@@ -60,11 +60,14 @@ h1, h2, h3, p, figure, ul, ol, dl { margin-top: 0; }
   font-weight: 500; letter-spacing: -.045em; line-height: .98;
   text-wrap: balance;
 }
-.display em { font-style: normal; background: var(--signature) no-repeat 0 86% / 100% .16em; }
-.gradient-text {
+/* Accent words: gradient text. Darkened signature tones keep large-text contrast >= 3:1 on light backgrounds. */
+.display em, .philosophy-sub mark {
+  font-style: normal; color: transparent;
   background: linear-gradient(90deg, #3f8f63, #c24c86, #3f6fae);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
+.approach .display em { background-image: var(--signature); }
 p { text-wrap: pretty; }
 .lede { font-size: clamp(19px, 1.6vw, 23px); line-height: 1.55; color: var(--ink); max-width: 36ch; }
 .muted { color: var(--muted); }
@@ -173,8 +176,7 @@ p { text-wrap: pretty; }
 .philosophy h2 { font-size: clamp(52px, 8.4vw, 150px); margin: 0 0 56px; }
 .philosophy-sub { font: 300 clamp(30px, 3.6vw, 56px)/1.18 var(--font-display), sans-serif; letter-spacing: -.02em; max-width: 22ch; margin: 0 0 0 auto; }
 .philosophy-sub .word { display: inline-block; }
-.philosophy-sub mark { background: none; color: inherit; position: relative; white-space: nowrap; }
-.philosophy-sub mark::after { content: ""; position: absolute; left: 0; right: 0; bottom: .06em; height: .14em; background: var(--signature); z-index: -1; border-radius: 4px; }
+.philosophy-sub mark { white-space: nowrap; }
 .philosophy-notes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; margin-top: clamp(64px, 8vw, 120px); padding-top: 32px; border-top: 1px solid var(--line); }
 .philosophy-notes h3 { font-size: 19px; font-weight: 700; letter-spacing: -.015em; margin-bottom: 8px; }
 .philosophy-notes p { color: var(--muted); font-size: 16px; margin: 0; }
