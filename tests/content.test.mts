@@ -31,3 +31,12 @@ test("navigation includes the required sections and services have a CTA target",
   for (const s of services) assert.ok(s.id && s.receive.length > 0);
   assert.ok(jobs.every(j => j.dates && j.role && j.company));
 });
+
+test("real project visuals point at real evidence", async () => {
+  const { existsSync } = await import("node:fs");
+  for (const p of projects) {
+    if (p.architecture) for (const m of p.architecture.checkout) assert.ok(p.architecture.modules.includes(m), `${m} is a module`);
+    if (p.screenshot) assert.ok(existsSync(`public${p.screenshot.src}`), `${p.screenshot.src} exists`);
+    assert.ok(!(p.planned && p.screenshot), "planned products never show a screenshot");
+  }
+});

@@ -13,13 +13,6 @@ import portrait from "../public/images/portfolio-image.png";
 const featured = projects.filter(p => p.group === "independent");
 const professional = projects.filter(p => p.group === "professional");
 
-const principles = [
-  ["Understand the problem", "Start from the business need, the people using the software, and the constraints, not from a favourite technology."],
-  ["Choose the architecture", "Pick boundaries and patterns that fit the size of the problem, and record why they were chosen."],
-  ["Build reliably", "Clear contracts, validated input, and tests around the behaviour that matters most."],
-  ["Improve quality", "Investigate defects, refine code and queries, and leave the system easier to change."],
-];
-
 const steps = [
   { title: "Understand", tone: "var(--mint)", text: "Clarify business requirements, users, and constraints before choosing a solution." },
   { title: "Architect", tone: "var(--pink)", text: "Design a maintainable architecture with clear domain boundaries and documented technical decisions." },
@@ -90,7 +83,6 @@ export default function Home() {
           <p className="philosophy-sub" data-words>
             <span className="word">It’s</span> <mark className="word">understood,</mark> <mark className="word">architected,</mark> <mark className="word">designed,</mark> <Words text="and" /> <mark className="word">continuously improved.</mark>
           </p>
-          <div className="philosophy-notes">{principles.map(([title, text], i) => <article key={title} data-reveal><span className="n">0{i + 1}</span><h3>{title}</h3><p>{text}</p></article>)}</div>
         </div>
       </div>
     </section>
@@ -98,7 +90,7 @@ export default function Home() {
     <section className="section work-intro" id="work" aria-labelledby="work-title">
       <div className="wrap section-head" data-reveal>
         <div><p className="eyebrow">Selected work</p><h2 id="work-title" className="display">Ideas, <em>architected.</em></h2></div>
-        <p>Independent projects first, then work from professional roles. Each entry states its real status; visuals are illustrations until screenshots are published.</p>
+        <p>Independent projects first, then work from professional roles. Each entry states its real status, and any illustration is labelled as one.</p>
       </div>
       <div className="gallery" data-gallery>
         <ol className="gallery-track" aria-label="Featured projects">
@@ -200,16 +192,10 @@ export default function Home() {
           <div><p className="eyebrow">Services</p><h2 id="services-title" className="display">From business challenges to <em>digital solutions.</em></h2></div>
           <p>For founders, businesses, and product teams. Each engagement starts with understanding the problem and agreeing on a useful scope.</p>
         </div>
-        <ul className="service-grid">{services.map((s, i) => <li className="service-card" key={s.id} data-reveal>
-          <span className="n">0{i + 1}</span>
-          <h3>{s.title}</h3>
-          <p className="service-problem">{s.problem}</p>
-          <p>{s.summary}</p>
-          <p className="service-label">What you receive</p>
-          <ul>{s.receive.map(r => <li key={r}>{r}</li>)}</ul>
-          <p className="service-caps">{s.capabilities}</p>
-          <Link className="link-arrow" href={`/contact?service=${s.id}`}>Discuss this service <ArrowUpRight aria-hidden="true" /><span className="sr-only">: {s.title}</span></Link>
+        <ul className="service-rows">{services.map(s => <li key={s.id} data-reveal>
+          <Link href={`/services#${s.id}`}><strong>{s.title}</strong><span>{s.problem}</span><ArrowUpRight aria-hidden="true" /></Link>
         </li>)}</ul>
+        <p className="services-more"><Link className="link-arrow" href="/services">What each service includes <ArrowUpRight aria-hidden="true" /></Link></p>
       </div>
     </section>
 

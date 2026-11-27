@@ -32,6 +32,9 @@ export type Project = {
   planned?: string[];
   status: { label: string; text: string };
   stack: string[]; diagram: string[]; links?: { label: string; href: string }[];
+  /** Real visuals. Without one, the project shows a labelled illustration. */
+  architecture?: { modules: string[]; checkout: string[] };
+  screenshot?: { src: string; alt: string; width: number; height: number };
 };
 
 const confidential = "This account covers my documented responsibilities. Internal architecture, commercial outcomes, and code are not published without supporting material and permission.";
@@ -58,6 +61,8 @@ export const projects: Project[] = [
     ],
     status: { label: "Public repository · in development", text: "All seven modules are implemented. Not yet implemented: taxes, shipping charges, discounts, partial refunds, payment gateways, account recovery, and refresh tokens." },
     stack: [".NET 10", "ASP.NET Core", "PostgreSQL", "EF Core", "Clean Architecture", "DDD", "CQRS", "Docker"], diagram: ["Modular monolith", "7 modules", "CQRS", "PostgreSQL"],
+    // From the repository README and ADR 0001: checkout reserves stock, snapshots prices, stores the order, and clears the cart in one transaction.
+    architecture: { modules: ["Identity", "Catalog", "Inventory", "Pricing", "Cart", "Orders", "Payments"], checkout: ["Cart", "Inventory", "Pricing", "Orders"] },
     links: [{ label: "Source on GitHub", href: "https://github.com/mansoureh69/ecommerce-platform" }],
   },
   {
@@ -84,6 +89,7 @@ export const projects: Project[] = [
     implementation: ["Reusable components for project visuals, timelines, and page heroes.", "Pinned horizontal gallery on desktop; a natural vertical list on tablet and mobile.", "Keyboard focus inside the pinned gallery scrolls the focused project into view.", "Self-hosted fonts, optimised images, canonical URLs, structured data, sitemap, and robots rules."],
     status: { label: "Live", text: "Deployed on Vercel and updated as new work is documented." },
     stack: ["React", "Next.js", "TypeScript", "GSAP", "CSS"], diagram: ["Next.js", "React", "TypeScript"],
+    screenshot: { src: "/images/projects/portfolio-home.png", alt: "Screenshot of this portfolio's home page hero at 1440 pixels wide", width: 1440, height: 900 },
     links: [{ label: "Live site", href: siteUrl }],
   },
   {
