@@ -156,7 +156,7 @@ p { text-wrap: pretty; }
 
 /* Proof strip */
 .proof { position: relative; z-index: 2; border-block: 1px solid var(--line); background: var(--bg); }
-.proof .wrap { display: grid; grid-template-columns: repeat(3, 1fr); }
+.proof .wrap { display: grid; grid-template-columns: repeat(2, 1fr); }
 .proof div { padding: 26px 28px; display: flex; gap: 16px; align-items: baseline; }
 .proof div + div { border-left: 1px solid var(--line); }
 .proof strong { font: 500 clamp(30px, 3vw, 44px)/1 var(--font-display), sans-serif; letter-spacing: -.03em; white-space: nowrap; }

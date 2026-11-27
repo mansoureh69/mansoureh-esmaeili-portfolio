@@ -75,7 +75,6 @@ export default function Home() {
     <div className="proof" aria-label="At a glance">
       <div className="wrap">
         <div><strong>8+</strong><span>years building enterprise software</span></div>
-        <div><strong>Backend-first</strong><span>full-stack, from APIs and data to the interface</span></div>
         <div><strong><span className="dot-live" aria-hidden="true" /></strong><span>Open to international remote roles and freelance projects</span></div>
       </div>
     </div>
