@@ -23,11 +23,11 @@ const mono = localFont({
   display: "swap",
 });
 
-const description = "Senior Software Engineer and backend-focused full-stack developer. C#, .NET, ASP.NET Core, Clean Architecture, DDD, CQRS, PostgreSQL, SQL Server, React, Next.js, and Angular. Open to international remote roles and freelance projects.";
+const description = "Senior Software Engineer. C#, .NET, ASP.NET Core, Clean Architecture, DDD, CQRS, PostgreSQL, SQL Server, React, Next.js, and Angular. Open to international remote roles and freelance projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: "Mansoureh Esmaeili | Senior Software Engineer, Backend-Focused Full-Stack", template: "%s | Mansoureh Esmaeili" },
+  title: { default: "Mansoureh Esmaeili | Senior Software Engineer", template: "%s | Mansoureh Esmaeili" },
   description,
   alternates: { canonical: "/" },
   openGraph: { title: "Mansoureh Esmaeili | Senior Software Engineer", description: "I build the systems behind meaningful digital products: backend architecture, APIs, and polished interfaces.", type: "website", siteName: "Mansoureh Esmaeili" },
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
 
 const person = {
   "@context": "https://schema.org", "@type": "Person", name: "Mansoureh Esmaeili", url: siteUrl,
-  jobTitle: "Senior Software Engineer", description: "Backend-focused full-stack developer",
+  jobTitle: "Senior Software Engineer", description: "Senior Software Engineer",
   email: `mailto:${contact.email}`, sameAs: [contact.linkedin, contact.github],
   knowsAbout: ["C#", ".NET", "ASP.NET Core", "Clean Architecture", "Domain-Driven Design", "CQRS", "PostgreSQL", "SQL Server", "React", "Next.js", "Angular", "TypeScript"],
 };

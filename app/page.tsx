@@ -41,7 +41,7 @@ export default function Home() {
       <div className="wrap hero-grid">
         <div className="hero-copy">
           <p className="eyebrow">Mansoureh Esmaeili</p>
-          <p className="hero-role">Senior Software Engineer <span aria-hidden="true">|</span> Backend-Focused Full-Stack Developer</p>
+          <p className="hero-role">Senior Software Engineer</p>
           <h1 id="hero-title" className="display">
             <span className="line"><span>I build the systems</span></span>
             <span className="line"><span>behind <em>meaningful</em></span></span>

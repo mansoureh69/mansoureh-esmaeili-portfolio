@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "../components";
 import { ExperienceTimeline } from "../experience-timeline";
 
-export const metadata: Metadata = { title: "About", description: "Mansoureh Esmaeili: Senior Software Engineer and backend-focused full-stack developer. Engineering philosophy and professional experience across enterprise software, .NET, and modern frontends.", alternates: { canonical: "/about" } };
+export const metadata: Metadata = { title: "About", description: "Mansoureh Esmaeili: Senior Software Engineer. Engineering philosophy and professional experience across enterprise software, .NET, and modern frontends.", alternates: { canonical: "/about" } };
 
 export default function About() {
   return <main id="top"><PageHero eyebrow="About" title="Curious by nature. Engineer by practice." description="I’m Mansoureh Esmaeili, a Senior Software Engineer with 8+ years of experience connecting reliable backend systems with thoughtful interfaces." />

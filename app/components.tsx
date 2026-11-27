@@ -25,7 +25,7 @@ export function Footer() {
       <div className="footer-grid">
         <div>
           <p className="footer-sign">Mansoureh Esmaeili</p>
-          <p>Senior Software Engineer · Backend-focused full-stack. Open to international remote roles and freelance projects.</p>
+          <p>Senior Software Engineer. Open to international remote roles and freelance projects.</p>
         </div>
         <nav aria-label="Footer">
           <Link href="/projects">Projects</Link>
