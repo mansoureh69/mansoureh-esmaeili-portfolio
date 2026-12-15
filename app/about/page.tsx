@@ -1,19 +1,83 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { PageHero } from "../components";
+import { aboutContent, cvPath, positioning } from "../data";
+import { hasCv } from "../cv";
 import { ExperienceTimeline } from "../experience-timeline";
 
-export const metadata: Metadata = { title: "About", description: "Mansoureh Esmaeili: Senior Software Engineer. Engineering philosophy and professional experience across enterprise software, .NET, and modern frontends.", alternates: { canonical: "/about" } };
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Mansoureh Esmaeili — Senior Software Engineer & AI Solutions Builder with 8+ years of experience across .NET backend systems, full-stack web engineering, and AI-powered business workflows.",
+  alternates: { canonical: "/about" },
+};
 
 export default function About() {
-  return <main id="top"><PageHero eyebrow="About" title="Curious by nature. Engineer by practice." description="I’m Mansoureh Esmaeili, a Senior Software Engineer with 8+ years of experience connecting reliable backend systems with thoughtful interfaces." />
-    <div className="wrap page-content">
-      <section className="block"><span className="label">Engineering philosophy</span><div><h2>Start with the problem.</h2><p>I work across backend and frontend systems, connecting user experience with reliable application architecture. My focus is on understanding business requirements, designing maintainable solutions, and building software that can evolve with changing needs.</p><p>My work spans booking, payments, retail, POS, inventory, accounting, and HR. I care about clear boundaries, tests that protect important behaviour, and code a team can continue to change.</p></div></section>
-      <section className="block"><span className="label">Working together</span><div><h2>Ownership with communication.</h2><p>I collaborate with distributed teams, contribute to code reviews and architecture discussions, and share technical knowledge through mentoring and practical documentation.</p><p>I use AI tools for coding assistance, debugging, analysis, and documentation, with engineering review and validation. Distributed systems, MCP, and RAG are continuing areas of exploration.</p></div></section>
-      <section className="block" id="experience"><span className="label">Experience</span><div><h2>Experience built through real-world challenges.</h2></div></section>
-      <ExperienceTimeline />
-      <section className="block" style={{ marginTop: 64 }}><span className="label">What’s next</span><div><h2>A problem worth solving.</h2><p>I’m open to international remote roles, freelance projects, and technical collaboration. Tell me about your team, product, or engineering challenge.</p><Link className="btn btn-coral" href="/contact">Let’s work together <ArrowUpRight aria-hidden="true" /></Link></div></section>
-    </div>
-  </main>;
+  return (
+    <main id="top">
+      <PageHero eyebrow="About" title={aboutContent.headline} description={aboutContent.lede} />
+      <div className="wrap page-content">
+        <section className="block">
+          <span className="label">Engineering mindset</span>
+          <div>
+            <h2>Start with the problem, engineer for the long term.</h2>
+            {aboutContent.paragraphs.map(p => (
+              <p key={p}>{p}</p>
+            ))}
+          </div>
+        </section>
+
+        <section className="block">
+          <span className="label">Software + AI</span>
+          <div>
+            <h2>Experienced software engineer first; AI builder by extension.</h2>
+            <p>
+              AI tools accelerate delivery when paired with sound engineering judgment—clear domain boundaries, strict
+              review, automated tests, and human accountability. My core foundation remains backend engineering and
+              system design (70%), while applying AI automation and LLM workflows (30%) where they solve genuine
+              business bottlenecks.
+            </p>
+            <p>
+              Active areas of deeper study include distributed systems concepts, Model Context Protocol (MCP),
+              retrieval-augmented generation (RAG), and structured business workflow automation.
+            </p>
+          </div>
+        </section>
+
+        <section className="block" id="experience">
+          <span className="label">Career timeline</span>
+          <div>
+            <h2>Professional experience across international &amp; enterprise teams.</h2>
+            <p>
+              Dates and roles reflect my latest CV. Independent engineering projects and productized work are kept
+              separate in the <Link className="inline-link" href="/projects">Projects archive</Link>.
+            </p>
+          </div>
+        </section>
+        <ExperienceTimeline />
+
+        <section className="block" style={{ marginTop: 64 }}>
+          <span className="label">What’s next</span>
+          <div>
+            <h2>{positioning.availability}.</h2>
+            <p>
+              Looking for a Senior Software Engineer for your backend or full-stack team, or an experienced engineer to
+              design a custom digital product or AI workflow? Let’s talk.
+            </p>
+            <div className="case-links">
+              <Link className="btn btn-coral" href="/contact">
+                Let’s Work Together <ArrowUpRight aria-hidden="true" />
+              </Link>
+              {hasCv && (
+                <a className="btn btn-mint" href={cvPath} download>
+                  Download CV <Download aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  );
 }

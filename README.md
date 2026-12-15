@@ -4,7 +4,7 @@ A scroll-driven editorial portfolio built with Next.js 16, React 19, TypeScript,
 
 ## Development
 
-Run `npm ci`, then `npm run dev`. Open http://localhost:3000.
+Run `npm ci`, then `npm run dev`. Open the URL printed as `Local` in your terminal. The operating system assigns a free port at startup.
 
 Run `npm run build` for the production build and `npm start` to serve it. `npm test` runs content-integrity checks (`tests/`), `npm run typecheck` runs TypeScript, `npm run lint` runs ESLint.
 
